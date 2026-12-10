@@ -72,6 +72,12 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Mã AdSense nằm trong head của root layout nên có trên mọi trang. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4178891840986602"
+          crossOrigin="anonymous"
+        />
         {/* Warm up connections to the YouTube hosts we always hit so the
             first video page feels instant instead of paying DNS+TLS twice. */}
         <link rel="preconnect" href="https://www.youtube.com" />
